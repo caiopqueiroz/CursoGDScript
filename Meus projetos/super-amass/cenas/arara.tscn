@@ -1,19 +1,43 @@
 [gd_scene format=3 uid="uid://23o0rtaeehro"]
 
 [ext_resource type="Script" uid="uid://0jvmlgccgu64" path="res://scripts/arara.gd" id="1_5bydp"]
-[ext_resource type="Texture2D" uid="uid://b1f07n3ynmjit" path="res://sprites/Sprites 8 bits/png/Arara 2.png" id="2_5bydp"]
+[ext_resource type="Texture2D" uid="uid://crexoy7xcc2oy" path="res://sprites/Sprites 8 bits/png/Arara.png" id="2_5bydp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3ffs"]
+atlas = ExtResource("2_5bydp")
+region = Rect2(0, 0, 12, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76adq"]
+atlas = ExtResource("2_5bydp")
+region = Rect2(0, 8, 12, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_diyl1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3ffs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76adq")
+}],
+"loop": 1,
+"name": &"voando",
+"speed": 6.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_661cc"]
-size = Vector2(79, 64)
+size = Vector2(6, 4)
 
 [node name="Arara" type="CharacterBody2D" unique_id=770071593]
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_5bydp")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1213431752]
-texture = ExtResource("2_5bydp")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=670978852]
+sprite_frames = SubResource("SpriteFrames_diyl1")
+animation = &"voando"
+autoplay = "voando"
+frame_progress = 0.21703844
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1997228401]
-position = Vector2(8, 0)
 shape = SubResource("RectangleShape2D_661cc")

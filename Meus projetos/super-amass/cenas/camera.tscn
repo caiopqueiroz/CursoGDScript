@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://gno7fvjdlv2f"]
+
+[ext_resource type="Script" uid="uid://b7eakbc2anuss" path="res://scripts/camera.gd" id="1_5qguv"]
+
+[node name="Camera" type="Camera2D" unique_id=447364820]
+zoom = Vector2(1.5, 1.5)
+limit_left = 0
+limit_top = 4
+limit_right = 160
+limit_bottom = 95
+position_smoothing_enabled = true
+script = ExtResource("1_5qguv")

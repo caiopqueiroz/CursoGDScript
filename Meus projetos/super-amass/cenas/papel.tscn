@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bdsqedvytljxl"]
+
+[ext_resource type="Script" uid="uid://bucx1hav5ayyy" path="res://scripts/papel.gd" id="1_rbwxv"]
+[ext_resource type="Texture2D" uid="uid://b16i6kdqktdtc" path="res://sprites/Sprites 8 bits/png/Papel.png" id="2_oqqp6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_diyl1"]
+radius = 2.0
+
+[node name="Papel" type="RigidBody2D" unique_id=1317617948]
+z_index = 1
+collision_layer = 32
+collision_mask = 9
+gravity_scale = 0.5
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_rbwxv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1213374116]
+texture = ExtResource("2_oqqp6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=143044307]
+shape = SubResource("CircleShape2D_diyl1")
+debug_color = Color(0.9592579, 0.05681254, 0.4922163, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

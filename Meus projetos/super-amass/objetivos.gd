@@ -26,18 +26,18 @@
 # Fazer com que a arara só apareça em momentos aleatórios
 # 2 ) Aumentar a quantidade de lugares onde eles podem ser gerados 
 # Acaba não fazendo sentido deixar que os leopardos apareçam até completarem 5, pois o panda consegue sempre derrotá-los antes que chegue a esse número. Ideia: fazer com que a quantidade de inimigos gerados a cada intervalo seja aleatória
-
 # Colocar no jogo direto os sprites de 8x8 e ampliar a câmera alterando a opção para melhorar pixels arts
+# Ideia: deixar os sprites do jogo estilo jogos 8 bits muito simples
+# Fazer com que o guaxinim seja gerado apenas onde a câmera do jogo puder vê-lo, ou seja, 33 de distância para o player (cima ou baixo) e 50 (esquerda ou direita) - Usar a função randf_range(min, max)
+
+# Fazer o papel aparecer junto com o guaxinim na cena
+# Trocar as cores para uma paleta bem simples, estilo nintendinho, só com o panda em preto e branco destacado
 # Criar novos inimigos diferentes - um deles pode não morrer com um único golpe, e ser jogado para longe quando acertado
 # Ideia: encontrar uma forma de trazer mais desafio ao jogo - problema: é muito fácil derrotar os inimigos - opções: 
 # 1 ) Fazer eles correrem em momentos aleatórios 
 # 3 ) Fazer a visão do panda embaçar quando ele for atingido
 # 5 ) Fazer com que eles desviem da espada sob determinadas condições
-# Ideia: deixar os sprites do jogo estilo jogos 8 bits muito simples, adicionar um bestiário que contará quantos inimigos o player já derrotou e elaborar um sistema de emblemas que mudarão de acordo com a quantidade de pontos
+# Adicionar um bestiário que contará quantos inimigos o player já derrotou e elaborar um sistema de emblemas que mudarão de acordo com a quantidade de pontos
 # Criar sprites de animação do panda se movimentando 
 # Fazer o player piscar enquanto estiver invencível
 # Pedir a Júlia para jogar e sugestões sobre o que adicionar
-
-# Problemas:
-# Espada fica travada e não some 
-# Inimigos sendo gerados mais do que o permitido

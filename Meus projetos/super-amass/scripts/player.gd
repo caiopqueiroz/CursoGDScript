@@ -26,11 +26,11 @@ var contador = 0
 # Referências a nós
 @onready var posicoes_espada = $Posicoes_espada
 @onready var timer_excluir = $Timer_excluir
-@onready var vidas = [$Vida1, $Vida2, $Vida3]
+@onready var vidas = [$CanvasLayer/Vida1, $CanvasLayer/Vida2, $CanvasLayer/Vida3]
 @onready var timer_invencivel = $Timer_invencivel
 @onready var game = get_parent()
-@onready var texto_pontos = $Texto_pontos
-@onready var texto_game_over = $Texto_game_over
+@onready var texto_pontos = $CanvasLayer/Texto_pontos
+@onready var texto_game_over = $CanvasLayer/Texto_game_over
 
 func _ready():
 	
@@ -65,7 +65,7 @@ func sacar_espada():
 		# Ajustando a rotação da espada
 		instancia_espada.rotation = 89.5
 		
-		instancia_espada.z_index = -1
+		instancia_espada.z_index = 0
 	if direcao == 'baixo':
 		posicao = lista_posicoes[3]
 	
