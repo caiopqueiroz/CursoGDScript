@@ -1,23 +1,23 @@
 extends CharacterBody2D
 
-var cena_papel = preload("res://cenas/papel.tscn")
-var h_max_arco = 15.0
-var novo_projetil
 
 @onready var posicao_projetil: Marker2D = $Posicao_projetil
 @onready var player = get_tree().get_first_node_in_group("Player")
 @onready var timer_projetil: Timer = $Timer_projetil
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var colisao: CollisionShape2D = $CollisionShape2D
 
-func _ready():
-	
-	if player.position.x < position.x:
-		
-		sprite.flip_h = true
 
+# Funções definidas na Godot
 func _process(_delta):
 	
-	pass
+	atualizar_direcao()
+
+
+# Relacionado ao papel
+var cena_papel = preload("res://cenas/papel.tscn")
+var h_max_arco = 15.0
+var novo_projetil
 
 func projetil():
 		
@@ -78,10 +78,47 @@ func _on_timer_projetil_timeout() -> void:
 	
 	lancar_projetil(player.global_position)
 	
+
+# Relacionado à volta do guaxinim para a terra
 func _on_timer_excluir_timeout() -> void:
 	
 	sprite.play('descendo')
 	
+	diminuir_colisao(1.0)
+	
 	await get_tree().create_timer(1.0).timeout
 	
 	queue_free()
+
+func diminuir_colisao(tempo):  
+	
+	# Nessa função, pegamos a altura do bloco de colisão (seu tamanho) e a posição y dele. Usando a variável base, podemos, ao mesmo tempo, deslocar o centro da colisão até ela e diminuir o tamanho da colisão, fazendo parecer assim que ela está encolhendo até sumir
+	
+	# Para fazer com que ela diminuia e o centro se desloque simultaneamente, foi usado um tween definido como apto a executar duas funções em paralelo. O que ele faz é pegar um objeto (1° argumento), trabalhar com uma de suas propriedades (2° argumento), e levá-la até um valor (3° argumento) em um determinado tempo (4° argumento) 
+	
+	colisao.shape = colisao.shape.duplicate()
+	
+	var altura_inicial = colisao.shape.size.y
+	
+	var posicao_inicial = colisao.position.y
+	
+	var base = posicao_inicial + (altura_inicial / 2)
+	
+	var tween := create_tween().set_parallel(true)
+	
+	tween.tween_property(colisao.shape, "size:y", 0.0, tempo)
+	
+	tween.tween_property(colisao, 'position:y', base, tempo)
+
+
+# Outras funções
+func atualizar_direcao() -> void:
+	
+	if player.position.x < position.x:
+		
+		sprite.flip_h = true
+	else:
+		
+		sprite.flip_h = false
+
+

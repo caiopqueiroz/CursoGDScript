@@ -19,7 +19,7 @@ func _on_body_entered(corpo):
 
 	if nome.get_file().get_basename() == 'player':
 	
-		player.dano()
+		player.contato = true
 		
 		queue_free()
 

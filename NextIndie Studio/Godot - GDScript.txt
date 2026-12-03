@@ -1,44 +1,415 @@
-Organizando as anotações sobre Godot e GDScript
+==================================================
+GODOT E GDSCRIPT — ANOTAÇÕES
+==================================================
 
-Godot: 
 
-Atalhos: 
-Atalho para alterar nome de nó: F2 com nó selecionado
-Atalho para instanciar cena filha: Crtl Shift A
-Atalho para duplicar nó selecionado: Crtl D
+1. GODOT — ATALHOS
+--------------------------------------------------
 
-Caminhos: 
-Caminho para alterar o tamanho e orientação da viewport: Projeto -> Configurações do projeto -> Janela -> Tamanho e Portátil
-Caminho para verificar mapa de entrada de teclas: Projeto -> Configurações do projeto -> Mapa de entrada -> Mostrar ações integradas
-Caminho para alterar sobreposição dos elementos na tela: Inspector -> CanvasItem -> Ordering -> Z index
-Caminho para emitir sinais: Selecione o nó -> Inspector -> Sinais -> Selecione o sinal desejado -> Conectar -> Selecione o nó que contém o script que irá executar a função após o sinal emitido
-Caminho para alterar o nível de colisão dos objetos do jogo: Projeto -> Configurações do projeto -> Nomes das camadas -> Física 2D
-- Depois, em cada objeto, no Inspector, na aba Collision, configurar cada um de acordo com sua respectiva layer
-- O campo mask indica as layers que esse objeto irá poder colidir 
-Caminho para criar um grupo que contenha todos os nós de uma cena: Inspector -> Grupos -> +
+F2
+→ Alterar o nome de um nó.
+→ Usar com o nó selecionado.
 
-Nós e cenas:
-Adicionar um background em sua cena: Criar um nó Sprite2D e colocar a imagem de fundo com sua textura
-Para uma fase, um Node2D funciona bem como um nó raiz, mas, para uma cena Player, podemos usar o nó CharacterBody2D como nó raiz
-Aviso no CharacterBody2D: significa que nele precisa ser adicionado um shape - nó filho CollisionShape2D
-Configuração do CollisionShape2D: Shape -> Escolhar formato mais adequado
-Exemplos de cenas: jogador, inimigo, fase, tela de vitória, tela game over, menu
-Exemplo de cena jogador: nó raiz CharacterBody2D, nós filhos: Sprite2D (carrega o sprite), CollisionShape (determina a área de colisão), Timer (cronômetro para funções diversas)
-Podemos usar cenas dentro de cenas, exemplo: cena Fase: nó raiz Node2D, nós filhos: Jogador, Inimigo, Item (todas são cenas que tem seus respectivos nós raízes e filhos)
-Tipos de nós de corpos físicos: StaticBody2D (usado para corpos estáticos, como cenário ou plataformas), CharacterBody2D (usado para personagens, como o player ou inimigos) e RigidBody2D (partes do cenário afetados por simulação física)
-Dentro dos nós de corpos físicos, deve haver um nó filho CollisionShape2D com sua colisão definida
-O nó Area2D é uma forma de detectar caso uma fase termine, por exemplo, é como um StaticBody2D, também precisa de uma colisão, mas, quando interage com algum corpo, pode implicar em algum evento no jogo
-Nó para criação de texto: Label
-Nó para marcar posições no jogo: Marker2D
-Nó para marcar intervalos de tempo dentro do jogo, útil para desencadear ações: Timer
-- Para acionar um evento quando o timer termina, é necessário emitir o sinal timeout()
-Nó que notifica quando o objeto entra ou sai da visualização: VisibleOnScreenNotifier2D
+Ctrl + Shift + A
+→ Instanciar uma cena filha.
 
-Outros:
-É possível acessar variáveis entre scripts de nós irmãos do seguinte modo: variavel = get_parent().get_node('Nó')
-Para selecionar valores aleatórios dentro de um array: pick_random() 
-Definir movimento de objetos após uma colisão: velocity = velocity.bounce(colisao.get_normal())
-Identificar com qual objeto uma colisão está sendo feita: colisao.get_collider().name
-Método para executar funções apenas quando forem possíveis de se executar: @onready
-Caso seja necessário, por exemplo, gerar objetos de maneira dinâmica, eles não podem ser instaciados à cena principal do jogo como de costume, precisam ser pré-carregados através de código
-Para configurar o que acontecerá após uma colisâo: emitir um sinal partindo do objeto que for acertado, como por exemplo on_body_entered, e programar a colisão a partir dessa função
+Ctrl + D
+→ Duplicar o nó selecionado.
+
+
+2. GODOT — CAMINHOS IMPORTANTES
+--------------------------------------------------
+
+2.1. Alterar tamanho e orientação da viewport
+
+Projeto
+→ Configurações do projeto
+→ Janela
+→ Tamanho e Portátil
+
+
+2.2. Verificar o mapa de entrada de teclas
+
+Projeto
+→ Configurações do projeto
+→ Mapa de entrada
+→ Mostrar ações integradas
+
+
+2.3. Alterar a sobreposição dos elementos na tela
+
+Inspector
+→ CanvasItem
+→ Ordering
+→ Z Index
+
+Z Index:
+→ Define a ordem de sobreposição dos elementos na tela.
+
+
+2.4. Emitir/conectar sinais
+
+Selecione o nó
+→ Inspector
+→ Sinais
+→ Selecione o sinal desejado
+→ Conectar
+→ Selecione o nó que contém o script que irá executar
+  a função após o sinal ser emitido.
+
+
+2.5. Alterar o nível de colisão dos objetos
+
+Projeto
+→ Configurações do projeto
+→ Nomes das camadas
+→ Física 2D
+
+Depois:
+→ Em cada objeto, no Inspector, acessar a aba Collision.
+→ Configurar cada objeto de acordo com sua respectiva Layer.
+
+Collision Mask:
+→ Indica as Layers com as quais esse objeto poderá colidir.
+
+
+2.6. Criar um grupo de nós
+
+Inspector
+→ Grupos
+→ +
+
+→ Permite criar um grupo que contenha todos os nós
+  desejados de uma cena.
+
+
+3. NÓS E CENAS
+--------------------------------------------------
+
+3.1. Background
+
+Para adicionar um background à cena:
+
+→ Criar um nó Sprite2D.
+→ Colocar a imagem de fundo como sua textura.
+
+
+3.2. Nó raiz
+
+Para uma fase:
+→ Node2D funciona bem como nó raiz.
+
+Para uma cena Player:
+→ CharacterBody2D pode ser usado como nó raiz.
+
+
+3.3. CharacterBody2D
+
+Aviso no CharacterBody2D:
+→ Significa que é necessário adicionar um Shape.
+
+→ Adicionar como nó filho:
+  CollisionShape2D
+
+
+3.4. CollisionShape2D
+
+Configuração:
+
+Shape
+→ Escolher o formato mais adequado para a colisão.
+
+
+3.5. Exemplos de cenas
+
+Podemos criar cenas separadas para:
+
+→ Jogador
+→ Inimigo
+→ Fase
+→ Item
+→ Tela de vitória
+→ Tela de Game Over
+→ Menu
+
+
+3.6. Exemplo de uma cena Player
+
+Nó raiz:
+→ CharacterBody2D
+
+Nós filhos:
+→ Sprite2D
+   - Carrega o sprite.
+
+→ CollisionShape2D
+   - Determina a área de colisão.
+
+→ Timer
+   - Cronômetro para funções diversas.
+
+
+3.7. Cenas dentro de cenas
+
+É possível utilizar cenas dentro de outras cenas.
+
+Exemplo:
+
+CENA FASE
+└── Node2D (nó raiz)
+    ├── Jogador
+    ├── Inimigo
+    └── Item
+
+→ Jogador, Inimigo e Item podem ser cenas próprias,
+  cada uma com seu respectivo nó raiz e nós filhos.
+
+
+4. TIPOS DE NÓS DE CORPOS FÍSICOS
+--------------------------------------------------
+
+StaticBody2D
+→ Usado para corpos estáticos.
+→ Exemplos: cenário e plataformas.
+
+CharacterBody2D
+→ Usado para personagens.
+→ Exemplos: Player e inimigos.
+
+RigidBody2D
+→ Usado para objetos afetados por simulação física.
+
+
+IMPORTANTE:
+→ Dentro dos nós de corpos físicos deve haver um nó filho
+  CollisionShape2D.
+→ A colisão desse CollisionShape2D deve estar definida.
+
+
+5. Area2D
+--------------------------------------------------
+
+Area2D
+→ Usado para detectar quando algo interage com determinada
+  área.
+
+Exemplo:
+→ Detectar quando uma fase termina.
+
+Características:
+→ Também precisa de uma colisão.
+→ É semelhante ao StaticBody2D em relação à necessidade
+  de uma área de colisão.
+→ Quando interage com algum corpo, pode desencadear
+  algum evento no jogo.
+
+
+6. OUTROS NÓS IMPORTANTES
+--------------------------------------------------
+
+Label
+→ Nó utilizado para criação de textos.
+
+Marker2D
+→ Nó utilizado para marcar posições no jogo.
+
+Timer
+→ Nó utilizado para marcar intervalos de tempo.
+→ Útil para desencadear ações.
+
+Para executar um evento quando o Timer termina:
+→ Utilizar o sinal timeout().
+
+
+VisibleOnScreenNotifier2D
+→ Nó que notifica quando um objeto entra ou sai da
+  visualização.
+
+
+7. ACESSANDO VARIÁVEIS ENTRE SCRIPTS
+--------------------------------------------------
+
+É possível acessar variáveis de scripts de nós irmãos
+através do nó pai.
+
+Sintaxe:
+
+variavel = get_parent().get_node('Nó')
+
+Exemplo:
+
+bola = get_parent().get_node('Bola')
+
+→ get_parent()
+  - Acessa o nó pai.
+
+→ get_node('Bola')
+  - Acessa o nó Bola a partir do nó pai.
+
+
+8. VALORES ALEATÓRIOS EM ARRAYS
+--------------------------------------------------
+
+Para selecionar aleatoriamente um valor dentro de um Array:
+
+pick_random()
+
+Exemplo:
+
+var angulo = [250, -250]
+
+angulo.pick_random()
+
+→ Seleciona aleatoriamente um dos valores do Array.
+
+
+9. MOVIMENTO APÓS UMA COLISÃO
+--------------------------------------------------
+
+Para definir o movimento de um objeto após uma colisão:
+
+velocity = velocity.bounce(colisao.get_normal())
+
+→ bounce()
+  - Faz o objeto ricochetear.
+
+→ colisao.get_normal()
+  - Obtém a normal da superfície atingida.
+
+
+10. IDENTIFICAR O OBJETO DA COLISÃO
+--------------------------------------------------
+
+Para identificar com qual objeto uma colisão está ocorrendo:
+
+colisao.get_collider().name
+
+Exemplo:
+
+if colisao.get_collider().name == 'Parede_superior':
+
+→ get_collider()
+  - Obtém o objeto que sofreu a colisão.
+
+→ .name
+  - Obtém o nome desse objeto.
+
+
+11. @onready
+--------------------------------------------------
+
+@onready
+→ Método usado para executar/declarar determinadas
+  referências apenas quando elas estiverem prontas.
+
+É útil principalmente para acessar nós da cena depois
+que eles já foram inicializados.
+
+Exemplo:
+
+@onready var bola = $Bola
+
+
+12. PRÉ-CARREGAMENTO E CRIAÇÃO DINÂMICA
+--------------------------------------------------
+
+Quando for necessário gerar objetos dinamicamente durante
+o jogo, eles não podem simplesmente ser instanciados na
+cena principal como de costume.
+
+Nesse caso:
+
+→ Pré-carregar a cena através de código.
+→ Instanciar a cena quando necessário.
+→ Adicionar a instância à cena principal.
+
+
+Exemplo de pré-carregamento:
+
+var cena_asteroide = preload(
+    "res://cenas/asteroide.tscn"
+)
+
+
+Exemplo de instanciação:
+
+var instancia_asteroide = cena_asteroide.instantiate()
+
+
+Depois:
+
+add_child(instancia_asteroide)
+
+
+Fluxo:
+
+preload()
+→ instantiate()
+→ add_child()
+
+
+13. CONFIGURANDO AÇÕES APÓS UMA COLISÃO
+--------------------------------------------------
+
+Para configurar o que acontecerá depois de uma colisão:
+
+→ Emitir um sinal partindo do objeto que foi atingido.
+→ Utilizar o sinal correspondente à colisão.
+→ Programar a ação dentro da função criada para esse sinal.
+
+Exemplo de sinal:
+
+body_entered
+
+Exemplo de função:
+
+func _on_body_entered(body):
+
+→ Essa função será executada quando um corpo entrar
+  em contato com o objeto.
+
+O parâmetro:
+
+body
+
+→ Recebe o objeto que entrou em contato.
+
+
+==================================================
+RESUMO DOS PRINCIPAIS CONCEITOS
+==================================================
+
+ATALHOS:
+→ F2 = renomear nó
+→ Ctrl + Shift + A = instanciar cena
+→ Ctrl + D = duplicar nó
+NÓS:
+→ Node2D = bom para raiz de fases
+→ CharacterBody2D = personagens
+→ StaticBody2D = corpos estáticos
+→ RigidBody2D = objetos afetados pela física
+→ Area2D = detectar interações
+→ Sprite2D = imagens/sprites
+→ CollisionShape2D = área de colisão
+→ Label = texto
+→ Marker2D = marcar posições
+→ Timer = controlar intervalos de tempo
+→ VisibleOnScreenNotifier2D = detectar entrada/saída
+  da visualização
+
+COMANDOS:
+→ get_parent() = acessar nó pai
+→ get_node() = acessar um nó
+→ pick_random() = escolher aleatoriamente
+→ velocity.bounce() = ricochetear após colisão
+→ get_collider() = descobrir objeto da colisão
+→ @onready = executar referência quando estiver pronta
+→ preload() = pré-carregar cena/recurso
+→ instantiate() = criar instância
+→ add_child() = adicionar nó à cena
+
+SINAIS:
+→ timeout() = Timer terminou
+→ body_entered = um corpo entrou na área/objeto
+→ sinais podem executar funções automaticamente
+  quando determinados eventos acontecem.

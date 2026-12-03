@@ -5,8 +5,8 @@
 [node name="Camera" type="Camera2D" unique_id=447364820]
 zoom = Vector2(1.5, 1.5)
 limit_left = 0
-limit_top = 4
+limit_top = 8
 limit_right = 160
-limit_bottom = 95
+limit_bottom = 88
 position_smoothing_enabled = true
 script = ExtResource("1_5qguv")

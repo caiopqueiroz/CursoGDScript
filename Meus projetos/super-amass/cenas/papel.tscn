@@ -9,7 +9,6 @@ radius = 2.0
 [node name="Papel" type="RigidBody2D" unique_id=1317617948]
 z_index = 1
 collision_layer = 32
-collision_mask = 9
 gravity_scale = 0.5
 contact_monitor = true
 max_contacts_reported = 1

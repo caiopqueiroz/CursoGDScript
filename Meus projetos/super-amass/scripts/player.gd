@@ -8,20 +8,25 @@ var instancia_espada = null
 var cena_espada = preload('res://cenas/espada.tscn')
 var invencivel = false
 var permitir_acoes = true
-var panda_direita = load("res://sprites/novos_sprites/panda/Panda direita.png")
-var panda_esquerda = load("res://sprites/novos_sprites/panda/Panda esquerda.png")
 var panda_costas = load("res://sprites/Sprites 8 bits/png/Panda costas.png")
 var panda_frente = load("res://sprites/Sprites 8 bits/png/Panda.png")
-var panda_ataque_esquerda = load("res://sprites/novos_sprites/panda/Panda ataque esquerda.png")
-var panda_ataque_direita = load("res://sprites/novos_sprites/panda/Panda ataque direita.png")
-var panda_ataque_frente = load("res://sprites/novos_sprites/panda/Panda ataque frente.png")
-var panda_ataque_costas = load("res://sprites/novos_sprites/panda/Panda ataque costas.png")
-var posicao_ataque = false
 const VELOCIDADE = 50
 const ATRITO = 0.25
 var espada 
 var total_vidas = 3
 var contador = 0
+var contato = false
+var direcao_v
+
+enum estados_player {
+	
+	parado,
+	movendo,
+	ataque,
+	dano
+}
+
+var estado: estados_player = estados_player.parado
 
 # Referências a nós
 @onready var posicoes_espada = $Posicoes_espada
@@ -31,6 +36,7 @@ var contador = 0
 @onready var game = get_parent()
 @onready var texto_pontos = $CanvasLayer/Texto_pontos
 @onready var texto_game_over = $CanvasLayer/Texto_game_over
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready():
 	
@@ -38,17 +44,164 @@ func _ready():
 
 func _physics_process(delta):
 	
+	#print(estados_player.keys()[estado])
+	
 	if permitir_acoes:
-		
-		mover(delta)
-		
-		ataque()
-		
+	
+		match estado:
+			
+			estados_player.parado:
+				
+				parado(delta)
+				
+			estados_player.movendo:
+				
+				movendo(delta)
+				
+			estados_player.ataque:
+				
+				ataque(delta)
+			
+			estados_player.dano:
+				
+				dano(delta)
+	
 	morte()
+
+func parado(delta):
+	
+	direcao_v = mover(delta)
+	
+	trocar(direcao_v)
+	
+	if velocity.x != 0 or velocity.y != 0:
 		
-# Criando uma função para fazer o jogador empunhar sua espada pronto para atacar
+		go_to_movendo()
+		
+		return
+		
+	if Input.is_action_just_pressed("Ataque"):
+		
+		go_to_ataque()
+		
+		return
+		
+	if contato:
+		
+		go_to_dano()
+		
+		contato = false
+		
+		return
+
+func movendo(delta):
+	
+	direcao_v = mover(delta)
+	
+	trocar(direcao_v)
+	
+	if velocity.x == 0 and velocity.y == 0:
+		
+		go_to_parado()
+		
+		return
+		
+	if Input.is_action_just_pressed("Ataque"):
+		
+		go_to_ataque()
+		
+		return
+		
+	if contato:
+		
+		go_to_dano()
+		
+		contato = false
+		
+		return
+
+func ataque(delta):
+	
+	direcao_v = mover(delta)
+	
+	trocar(direcao_v)
+		
+	if contato:
+		
+		go_to_dano()
+		
+		contato = false
+		
+		return
+
+func dano(delta):
+	
+	direcao_v = mover(delta)
+	
+	trocar(direcao_v)
+	
+func go_to_parado():
+	
+	estado = estados_player.parado
+	
+func go_to_movendo():
+	
+	estado = estados_player.movendo	
+		
+func go_to_ataque():
+	
+	estado = estados_player.ataque
+	
+	sacar_espada()
+	
+	timer_excluir.start()
+
+func go_to_dano():
+	
+	estado = estados_player.dano
+	
+	if total_vidas > 0:
+		
+		vidas[contador].visible = false
+		
+		contador += 1
+		
+		total_vidas -= 1
+	
+	timer_invencivel.start()
+	
+func _on_timer_invencivel_timeout() -> void:
+	
+	if velocity.x == 0 and velocity.y == 0:
+		
+		exit_from_dano()
+		go_to_parado()
+	else:
+		
+		exit_from_dano()
+		go_to_movendo()
+		
+	return
+
+func _on_timer_excluir_timeout() -> void:
+		
+	guardar_espada()
+	
+	if velocity.x == 0 and velocity.y == 0:
+		
+		go_to_parado()
+	else:
+		
+		go_to_movendo()
+	
+	return
+
+func exit_from_dano():
+	
+	sprite.play('padrao')
+		
 func sacar_espada():
-	# Usando a nó referenciado Posicao_espada para definí-la
+	# Usando o nó referenciado Posicao_espada para definí-la
 	var lista_posicoes = posicoes_espada.get_children()
 	
 	# Instanciando a cena pré-carregada da espada e atribuindo a variável instancia_espada
@@ -78,30 +231,23 @@ func sacar_espada():
 	add_child(instancia_espada)
 	
 	espada = instancia_espada
-
-# Criando uma função para guardar a espada do jogador	
+	
 func guardar_espada():
 	# Se a cena da espada estiver instanciada na variável instancia_espada - ou seja, se ela não for nula
 	if instancia_espada != null:
 		# Utilizando queue_free() para removê-la e tornando nula novamente - desse modo, ela só permanecerá ativa enquanto o jogador pressionar a tecla, caso constrário, será deletada imediatamente
 		instancia_espada.queue_free()
 		instancia_espada = null
- 
-func _on_timer_excluir_timeout() -> void:
-	
-	posicao_ataque = false
-		
-	guardar_espada()
 	
 func mover(delta):
 	
-	var direcao_v := Input.get_axis('ui_up', 'ui_down')
+	var direcao_ve := Input.get_axis('ui_up', 'ui_down')
 	
 	var direcao_h := Input.get_axis('ui_left', 'ui_right')
 	
-	if direcao_v:
+	if direcao_ve:
 		
-		velocity.y = direcao_v * VELOCIDADE
+		velocity.y = direcao_ve * VELOCIDADE
 	else:
 		
 		velocity.y = move_toward(velocity.y, 0, ((VELOCIDADE / ATRITO) * delta))
@@ -109,54 +255,40 @@ func mover(delta):
 	if direcao_h:
 		
 		velocity.x = direcao_h * VELOCIDADE
+		
+		if estado != estados_player.dano:
+			
+			sprite.play('padrao')
 	else:
 		
 		velocity.x = move_toward(velocity.x, 0, ((VELOCIDADE / ATRITO) * delta))
 		
 	move_and_collide(velocity * delta)
 	
-	if direcao_v > 0:
+	if direcao_ve > 0:
 		
 		direcao = 'baixo'
 		
-		$Sprite2D.texture = panda_frente
-	elif direcao_v < 0:
+		#sprite.play('padrao')
+	elif direcao_ve < 0:
 		
 		direcao = 'cima'
 		
-		$Sprite2D.texture = panda_costas
+		#sprite.play('costas')
 	
 	if direcao_h > 0:
 		
 		direcao = 'direita'
 		
-		$Sprite2D.texture = panda_frente
+		#sprite.play('padrao')
 	elif direcao_h < 0:
 		
 		direcao = 'esquerda'
 		
-		$Sprite2D.texture = panda_frente
-
-func ataque():
-	
-	if Input.is_action_just_pressed('Ataque') and posicao_ataque == false:
+		#sprite.play('padrao')
 		
-		timer_excluir.start()
-
-		posicao_ataque = true
+	return direcao_ve
 		
-		sacar_espada()
-		
-func dano():
-	
-	if total_vidas > 0:
-		
-		vidas[contador].visible = false
-		
-		contador += 1
-		
-		total_vidas -= 1
-
 func morte():
 	
 	if total_vidas <= 0:
@@ -165,9 +297,11 @@ func morte():
 		
 		texto_game_over.visible = true
 		
+		sprite.visible = false
+		
 		if Input.is_action_pressed('Ataque'):
 			
-			game.resetar_cena()
+			game.game_over()
 
 func _on_colisao_fisica_body_entered(corpo):
 	
@@ -175,7 +309,32 @@ func _on_colisao_fisica_body_entered(corpo):
 		
 		return
 		
-	if corpo is CharacterBody2D:
+	if estado != estados_player.dano:
 		
-		dano()
+		if corpo is CharacterBody2D:
+			
+			contato = true
+			
+			return
 		
+func trocar(direcao_ve):
+	
+	if estado != estados_player.dano:
+		
+		if direcao_ve > 0:
+			
+			sprite.play('padrao')
+		elif direcao_ve < 0:
+			
+			sprite.play('costas')
+	else:
+		
+		if direcao_ve > 0 or direcao_ve == 0:
+			
+			sprite.play('dano_padrao')
+		elif direcao_ve < 0:
+				
+			sprite.play('dano_costas')
+	
+	
+	

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://ckwag5ed2oydu"]
+
+[ext_resource type="Script" uid="uid://3ugdrqy64qr2" path="res://scripts/bestiario.gd" id="1_1y81j"]
+[ext_resource type="FontFile" uid="uid://cwktb68n4tfc0" path="res://fontes/Bytesized-Regular.ttf" id="2_grvyl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_diyl1"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rqkx"]
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2ial"]
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_diyl1"]
+font = ExtResource("2_grvyl")
+font_size = 10
+font_color = Color(0, 0, 1, 1)
+
+[node name="Control" type="Control" unique_id=840926605]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1y81j")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1898038693]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1657870359]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Pag1" type="ColorRect" parent="MarginContainer/HBoxContainer" unique_id=1465575932]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+
+[node name="1" type="Label" parent="MarginContainer/HBoxContainer/Pag1" unique_id=927549136]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pag2" type="ColorRect" parent="MarginContainer/HBoxContainer" unique_id=1102571084]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+
+[node name="2" type="Label" parent="MarginContainer/HBoxContainer/Pag2" unique_id=1472480693]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer" unique_id=1084249818]
+layout_mode = 2
+alignment = 2
+
+[node name="Seta_direita" type="Button" parent="MarginContainer/HBoxContainer2" unique_id=1991531301 groups=["Botoes"]]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_diyl1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5rqkx")
+theme_override_styles/focus = SubResource("StyleBoxFlat_j2ial")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer" unique_id=792725632]
+layout_mode = 2
+
+[node name="Seta_esquerda" type="Button" parent="MarginContainer/HBoxContainer3" unique_id=849335700 groups=["Botoes"]]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_diyl1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5rqkx")
+theme_override_styles/focus = SubResource("StyleBoxFlat_j2ial")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=28599953]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -36.0
+offset_right = 36.0
+offset_bottom = 20.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=550086060]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Bestiário"
+label_settings = SubResource("LabelSettings_diyl1")

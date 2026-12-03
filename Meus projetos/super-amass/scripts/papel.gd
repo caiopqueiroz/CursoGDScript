@@ -4,7 +4,7 @@ extends RigidBody2D
 
 func _ready():
 		
-	pass
+	await get_tree().create_timer(5.0).timeout
 
 func _physics_process(_delta):
 	
@@ -16,7 +16,7 @@ func _on_body_entered(corpo) -> void:
 
 	if nome.get_file().get_basename() == 'player':
 	
-		player.dano()
+		player.contato = true
 		
 		queue_free()
 	else:

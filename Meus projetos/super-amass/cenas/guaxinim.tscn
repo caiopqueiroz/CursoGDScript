@@ -1,76 +1,73 @@
 [gd_scene format=3 uid="uid://crh0vvarleqqd"]
 
 [ext_resource type="Script" uid="uid://lm3vke7e61ns" path="res://scripts/guaxinim.gd" id="1_reik0"]
-[ext_resource type="Texture2D" uid="uid://di4ronptj7miw" path="res://sprites/Sprites 8 bits/png/Guaxinim cuspindo.png" id="2_433i8"]
-[ext_resource type="Texture2D" uid="uid://bd0wj2d7eal00" path="res://sprites/Sprites 8 bits/png/Guaxinim subindo.png" id="2_bjedm"]
+[ext_resource type="Texture2D" uid="uid://b27uqy368n773" path="res://sprites/Sprites 8 bits/novas_cores/Guaxinim cuspindo.png" id="2_433i8"]
+[ext_resource type="Texture2D" uid="uid://db41di74cffqk" path="res://sprites/Sprites 8 bits/novas_cores/Guaxinim subindo.png" id="3_heh1r"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_diyl1"]
-size = Vector2(8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v0600"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqucc"]
 atlas = ExtResource("2_433i8")
 region = Rect2(0, 0, 12, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uvr4t"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m7yn"]
 atlas = ExtResource("2_433i8")
+region = Rect2(0, 11, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myc0o"]
+atlas = ExtResource("3_heh1r")
+region = Rect2(12, 22, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv82m"]
+atlas = ExtResource("3_heh1r")
+region = Rect2(0, 22, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0600"]
+atlas = ExtResource("3_heh1r")
+region = Rect2(12, 11, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvr4t"]
+atlas = ExtResource("3_heh1r")
 region = Rect2(0, 11, 12, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_37ifb"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(12, 22, 12, 11)
+atlas = ExtResource("3_heh1r")
+region = Rect2(12, 0, 12, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xer1c"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(0, 22, 12, 11)
+atlas = ExtResource("3_heh1r")
+region = Rect2(0, 0, 12, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x1euj"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(12, 11, 12, 11)
+atlas = ExtResource("3_heh1r")
+region = Rect2(0, 0, 12, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifwd6"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(0, 11, 12, 11)
+atlas = ExtResource("3_heh1r")
+region = Rect2(12, 0, 12, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1j06"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(12, 0, 12, 11)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aly7b"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(0, 0, 12, 11)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_433i8"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(0, 0, 12, 11)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_heh1r"]
-atlas = ExtResource("2_bjedm")
-region = Rect2(12, 0, 12, 11)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yqucc"]
-atlas = ExtResource("2_bjedm")
+atlas = ExtResource("3_heh1r")
 region = Rect2(0, 11, 12, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8m7yn"]
-atlas = ExtResource("2_bjedm")
+[sub_resource type="AtlasTexture" id="AtlasTexture_aly7b"]
+atlas = ExtResource("3_heh1r")
 region = Rect2(12, 11, 12, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_myc0o"]
-atlas = ExtResource("2_bjedm")
+[sub_resource type="AtlasTexture" id="AtlasTexture_aii0i"]
+atlas = ExtResource("3_heh1r")
 region = Rect2(0, 22, 12, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fv82m"]
-atlas = ExtResource("2_bjedm")
+[sub_resource type="AtlasTexture" id="AtlasTexture_tobem"]
+atlas = ExtResource("3_heh1r")
 region = Rect2(12, 22, 12, 11)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_diyl1"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_v0600")
+"texture": SubResource("AtlasTexture_yqucc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uvr4t")
+"texture": SubResource("AtlasTexture_8m7yn")
 }],
 "loop": 0,
 "name": &"cuspindo",
@@ -78,11 +75,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_myc0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv82m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0600")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvr4t")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_37ifb")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xer1c")
+}],
+"loop": 0,
+"name": &"descendo",
+"speed": 7.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x1euj")
 }, {
@@ -94,42 +108,25 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_aly7b")
-}],
-"loop": 0,
-"name": &"descendo",
-"speed": 7.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_433i8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_heh1r")
+"texture": SubResource("AtlasTexture_aii0i")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_yqucc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8m7yn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_myc0o")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fv82m")
+"texture": SubResource("AtlasTexture_tobem")
 }],
 "loop": 0,
 "name": &"subindo",
 "speed": 7.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diyl1"]
+size = Vector2(6, 9)
+
 [node name="Guaxinim" type="CharacterBody2D" unique_id=1629476327]
 z_index = 1
 collision_layer = 4
 script = ExtResource("1_reik0")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=570139968]
-shape = SubResource("RectangleShape2D_diyl1")
 
 [node name="Posicao_projetil" type="Marker2D" parent="." unique_id=295883803]
 
@@ -144,8 +141,13 @@ autostart = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1020565376]
 sprite_frames = SubResource("SpriteFrames_diyl1")
-animation = &"cuspindo"
+animation = &"subindo"
 autoplay = "subindo"
+frame = 5
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=570139968]
+shape = SubResource("RectangleShape2D_diyl1")
 
 [connection signal="timeout" from="Timer_projetil" to="." method="_on_timer_projetil_timeout"]
 [connection signal="timeout" from="Timer_excluir" to="." method="_on_timer_excluir_timeout"]

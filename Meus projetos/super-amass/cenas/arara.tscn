@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://23o0rtaeehro"]
 
 [ext_resource type="Script" uid="uid://0jvmlgccgu64" path="res://scripts/arara.gd" id="1_5bydp"]
-[ext_resource type="Texture2D" uid="uid://crexoy7xcc2oy" path="res://sprites/Sprites 8 bits/png/Arara.png" id="2_5bydp"]
+[ext_resource type="Texture2D" uid="uid://caiincoma3qic" path="res://sprites/Sprites 8 bits/novas_cores/Arara voando.png" id="2_5bydp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n3ffs"]
 atlas = ExtResource("2_5bydp")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dnh6xjhrksaxm"]
+
+[ext_resource type="PackedScene" uid="uid://dcx4y8wdpsh4n" path="res://entities/blue_block.tscn" id="1_uwrxv"]
+
+[node name="Game" type="Node2D" unique_id=703999287]
+
+[node name="Blue_block" parent="." unique_id=1253401041 instance=ExtResource("1_uwrxv")]
+position = Vector2(100, 100)
+
+[node name="Blue_block2" parent="." unique_id=1181994375 instance=ExtResource("1_uwrxv")]
+position = Vector2(200, 100)
+
+[node name="CollisionShape2D" parent="Blue_block2" index="0" unique_id=1961800608]
+debug_color = Color(0.96355563, 0, 0.50086284, 0.41960785)
+
+[editable path="Blue_block2"]

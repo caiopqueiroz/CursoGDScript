@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dcx4y8wdpsh4n"]
+
+[ext_resource type="Script" uid="uid://1chvd1r2l1ut" path="res://entities/blue_block.gd" id="1_np3hp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_diyl1"]
+radius = 50.0
+
+[node name="Blue_block" type="Area2D" unique_id=1253401041]
+script = ExtResource("1_np3hp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1961800608]
+shape = SubResource("CircleShape2D_diyl1")
+
+[node name="Button" type="Button" parent="." unique_id=904154484]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
