@@ -1,16 +1,35 @@
 [gd_scene format=3 uid="uid://dnh6xjhrksaxm"]
 
-[ext_resource type="PackedScene" uid="uid://dcx4y8wdpsh4n" path="res://entities/blue_block.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://y3hy75ln5f81" path="res://scripts/game.gd" id="1_yqjtg"]
 
 [node name="Game" type="Node2D" unique_id=703999287]
+script = ExtResource("1_yqjtg")
 
-[node name="Blue_block" parent="." unique_id=1253401041 instance=ExtResource("1_uwrxv")]
+[node name="Grid" type="Node2D" parent="." unique_id=140244005]
+
+[node name="Marker2D" type="Marker2D" parent="Grid" unique_id=973835435]
 position = Vector2(100, 100)
 
-[node name="Blue_block2" parent="." unique_id=1181994375 instance=ExtResource("1_uwrxv")]
+[node name="Marker2D2" type="Marker2D" parent="Grid" unique_id=997584104]
 position = Vector2(200, 100)
 
-[node name="CollisionShape2D" parent="Blue_block2" index="0" unique_id=1961800608]
-debug_color = Color(0.96355563, 0, 0.50086284, 0.41960785)
+[node name="Marker2D3" type="Marker2D" parent="Grid" unique_id=1417705515]
+position = Vector2(300, 100)
 
-[editable path="Blue_block2"]
+[node name="Marker2D4" type="Marker2D" parent="Grid" unique_id=1643812171]
+position = Vector2(100, 200)
+
+[node name="Marker2D5" type="Marker2D" parent="Grid" unique_id=1416964633]
+position = Vector2(200, 200)
+
+[node name="Marker2D6" type="Marker2D" parent="Grid" unique_id=54694493]
+position = Vector2(300, 200)
+
+[node name="Marker2D7" type="Marker2D" parent="Grid" unique_id=1257298443]
+position = Vector2(100, 300)
+
+[node name="Marker2D8" type="Marker2D" parent="Grid" unique_id=99831706]
+position = Vector2(200, 300)
+
+[node name="Marker2D9" type="Marker2D" parent="Grid" unique_id=719424594]
+position = Vector2(300, 300)

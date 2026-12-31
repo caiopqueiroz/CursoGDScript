@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cnwkt71t4it3k"]
+
+[ext_resource type="Script" uid="uid://brmrvm5buiycw" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://dvbgjwab5sm3m" path="res://entities/points.tscn" id="2_yqjtg"]
+
+[node name="Game" type="Node2D" unique_id=1243610007]
+script = ExtResource("1_uwrxv")
+
+[node name="New_target" type="Timer" parent="." unique_id=1697124637]
+wait_time = 2.0
+autostart = true
+
+[node name="Points" parent="." unique_id=4903993 instance=ExtResource("2_yqjtg")]
+offset_left = 100.0
+offset_top = 200.0
+offset_right = 100.0
+offset_bottom = 200.0
+
+[connection signal="timeout" from="New_target" to="." method="_on_new_target_timeout"]

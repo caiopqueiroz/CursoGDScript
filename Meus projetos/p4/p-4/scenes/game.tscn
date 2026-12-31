@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://buv73nw3l42vy"]
+
+[ext_resource type="PackedScene" uid="uid://bo1xyglj7ik1i" path="res://entities/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bmj8s87tqkbfx" path="res://entities/fence.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://3vad4cctku3r" path="res://entities/box.tscn" id="3_lnu2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diyl1"]
+size = Vector2(1363.5, 56)
+
+[node name="Game" type="Node2D" unique_id=420632996]
+
+[node name="Player" parent="." unique_id=1898349006 instance=ExtResource("1_uwrxv")]
+position = Vector2(287, 168)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1338953949]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=141237598]
+position = Vector2(579.25, 549)
+shape = SubResource("RectangleShape2D_diyl1")
+debug_color = Color(0.7443141, 0.44195724, 0.39111087, 0.41960785)
+
+[node name="Fence" parent="." unique_id=1294302361 instance=ExtResource("2_yqjtg")]
+position = Vector2(926, 421)
+
+[node name="Box" parent="." unique_id=1770272835 instance=ExtResource("3_lnu2h")]
+position = Vector2(475, 294)

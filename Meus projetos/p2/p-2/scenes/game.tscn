@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c22bb5vb3tcce"]
+
+[ext_resource type="Script" uid="uid://gxvgmntuvuhn" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://c31cacvp018kp" path="res://entities/player.tscn" id="1_uwrxv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diyl1"]
+size = Vector2(1341, 101)
+
+[node name="Game" type="Node2D" unique_id=1661054438]
+script = ExtResource("1_lnu2h")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=915116281]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=735708136]
+position = Vector2(565, 644)
+shape = SubResource("RectangleShape2D_diyl1")
+
+[node name="Player" parent="." unique_id=633553421 instance=ExtResource("1_uwrxv")]
+position = Vector2(174, 264)
+
+[node name="Platform_positions" type="Node2D" parent="." unique_id=1375077553]
+
+[node name="Marker2D" type="Marker2D" parent="Platform_positions" unique_id=1625788423]
+position = Vector2(949, 267)
+
+[node name="Marker2D2" type="Marker2D" parent="Platform_positions" unique_id=722741151]
+position = Vector2(949, 417)
+
+[node name="Marker2D3" type="Marker2D" parent="Platform_positions" unique_id=1255097133]
+position = Vector2(949, 117)
+
+[node name="Timer_new_platform" type="Timer" parent="." unique_id=516729280]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer_new_platform" to="." method="_on_timer_new_platform_timeout"]

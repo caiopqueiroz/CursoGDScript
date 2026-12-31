@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3vad4cctku3r"]
+
+[ext_resource type="Script" uid="uid://n2uj3rq7u0sd" path="res://scripts/box.gd" id="1_c475x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diyl1"]
+size = Vector2(56.25, 56.25)
+
+[node name="Box" type="RigidBody2D" unique_id=1651743982]
+freeze_mode = 1
+contact_monitor = true
+script = ExtResource("1_c475x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481181790]
+shape = SubResource("RectangleShape2D_diyl1")
+debug_color = Color(0, 0.64335835, 0.30709115, 0.41960785)

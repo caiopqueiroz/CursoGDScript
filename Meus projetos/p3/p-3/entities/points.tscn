@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dvbgjwab5sm3m"]
+
+[ext_resource type="Script" uid="uid://gqhfmodw7stk" path="res://scripts/points.gd" id="1_6lyfs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_diyl1"]
+font_size = 100
+font_color = Color(0.48962224, 0.48962224, 0.48962218, 1)
+
+[node name="Points" type="Control" unique_id=4903993]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6lyfs")
+
+[node name="Label" type="Label" parent="." unique_id=398150368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0
+"
+label_settings = SubResource("LabelSettings_diyl1")
+horizontal_alignment = 1
+vertical_alignment = 1

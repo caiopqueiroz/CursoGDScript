@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dtylwexgb0jum"]
+
+[ext_resource type="Script" uid="uid://ctwl3l786pqdl" path="res://scripts/platform.gd" id="1_hpkjt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diyl1"]
+size = Vector2(150, 40)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_diyl1"]
+b = Vector2(0, 40)
+
+[node name="Platform" type="Area2D" unique_id=1219775461]
+script = ExtResource("1_hpkjt")
+
+[node name="Platform_shape" type="StaticBody2D" parent="." unique_id=1817905663]
+
+[node name="Real_collision" type="CollisionShape2D" parent="Platform_shape" unique_id=1043855388]
+shape = SubResource("RectangleShape2D_diyl1")
+debug_color = Color(0.953289, 1.540184e-06, 0.556811, 0.41960785)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=726066264]
+
+[node name="Timer_up" type="Timer" parent="." unique_id=1471659270]
+wait_time = 0.5
+autostart = true
+
+[node name="Player_pusher" type="CollisionShape2D" parent="." unique_id=2012898462]
+position = Vector2(-74, -20)
+shape = SubResource("SegmentShape2D_diyl1")
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="timeout" from="Timer_up" to="." method="_on_timer_up_timeout"]

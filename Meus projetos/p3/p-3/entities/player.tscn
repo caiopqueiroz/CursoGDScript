@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://di7u0w1j6row"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rqkx"]
+size = Vector2(20, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_526do"]
+size = Vector2(60, 20)
+
+[node name="Player" type="Area2D" unique_id=2012779717]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1896331770]
+shape = SubResource("RectangleShape2D_5rqkx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1512796174]
+position = Vector2(-20, -10)
+shape = SubResource("RectangleShape2D_526do")

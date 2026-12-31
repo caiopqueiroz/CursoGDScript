@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://c6mgk6sgkne1n"]
+
+[ext_resource type="Script" uid="uid://baet23cbdx02t" path="res://scripts/target.gd" id="1_5laoc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_diyl1"]
+radius = 40.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4h04c"]
+
+[node name="Target" type="Area2D" unique_id=46925202]
+script = ExtResource("1_5laoc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1725852494]
+shape = SubResource("CircleShape2D_diyl1")
+debug_color = Color(0.81992334, 0.36128095, 0.47898155, 0.41960785)
+
+[node name="Control" type="Control" parent="." unique_id=979968106]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="Control" unique_id=1379762486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4h04c")
+
+[node name="Delete" type="Timer" parent="." unique_id=1125452122]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="Change_direction" type="Timer" parent="." unique_id=698278400]
+wait_time = 2.0
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Delete" to="." method="_on_delete_timeout"]
+[connection signal="timeout" from="Change_direction" to="." method="_on_change_direction_timeout"]

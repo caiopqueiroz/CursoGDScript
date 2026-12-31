@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bmj8s87tqkbfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diyl1"]
+size = Vector2(100, 200)
+
+[node name="Fence" type="StaticBody2D" unique_id=1294302361]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1194465277]
+shape = SubResource("RectangleShape2D_diyl1")
+debug_color = Color(0.89258355, 0.32306728, 0, 0.41960785)

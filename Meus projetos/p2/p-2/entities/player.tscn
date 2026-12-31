@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c31cacvp018kp"]
+
+[ext_resource type="Script" uid="uid://cv8y1jipln7pu" path="res://scripts/player.gd" id="1_merdl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_diyl1"]
+radius = 40.0
+
+[node name="Player" type="CharacterBody2D" unique_id=633553421]
+script = ExtResource("1_merdl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1705227125]
+shape = SubResource("CircleShape2D_diyl1")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1317977742]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
